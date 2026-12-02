@@ -2,6 +2,7 @@ package dev.varsha.quote.quote.api;
 
 import dev.varsha.quote.quote.Quote;
 import dev.varsha.quote.quote.QuoteService;
+import jakarta.validation.Valid;
 import java.net.URI;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,7 +22,7 @@ public class QuoteController {
     }
 
     @PostMapping
-    public ResponseEntity<QuoteResponse> create(@RequestBody CreateQuoteRequest request) {
+    public ResponseEntity<QuoteResponse> create(@Valid @RequestBody CreateQuoteRequest request) {
         Quote quote = quoteService.create(
                 request.driver().toDomain(), request.vehicle().toDomain(), request.claimsLast5Years());
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
