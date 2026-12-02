@@ -1,0 +1,33 @@
+package dev.varsha.quote.quote.api;
+
+import dev.varsha.quote.quote.Quote;
+import dev.varsha.quote.quote.QuoteService;
+import java.net.URI;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+@RestController
+@RequestMapping("/api/v1/quotes")
+public class QuoteController {
+
+    private final QuoteService quoteService;
+
+    public QuoteController(QuoteService quoteService) {
+        this.quoteService = quoteService;
+    }
+
+    @PostMapping
+    public ResponseEntity<QuoteResponse> create(@RequestBody CreateQuoteRequest request) {
+        Quote quote = quoteService.create(
+                request.driver().toDomain(), request.vehicle().toDomain(), request.claimsLast5Years());
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(quote.getId())
+                .toUri();
+        return ResponseEntity.created(location).body(QuoteResponse.from(quote));
+    }
+}
