@@ -33,4 +33,9 @@ public class PolicyService {
         Policy policy = Policy.issue(policyNumbers.next(issueDate), quote, issueDate, clock.instant());
         return policies.save(policy);
     }
+
+    @Transactional(readOnly = true)
+    public Policy get(String policyNumber) {
+        return policies.findById(policyNumber).orElseThrow(() -> new PolicyNotFoundException(policyNumber));
+    }
 }
