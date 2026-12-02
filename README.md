@@ -1,6 +1,6 @@
 # Quote to policy service
 
-[![CI](https://github.com/OWNER/quote-to-policy-service/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/quote-to-policy-service/actions/workflows/ci.yml)
+[![CI](https://github.com/varsha-sellen-backend/quote-to-policy-service/actions/workflows/ci.yml/badge.svg)](https://github.com/varsha-sellen-backend/quote-to-policy-service/actions/workflows/ci.yml)
 
 A small Spring Boot service for motor insurance. A customer gets a **quote**, **accepts** it, **pays**, and a **policy** is issued.
 
