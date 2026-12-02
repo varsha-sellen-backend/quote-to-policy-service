@@ -85,6 +85,10 @@ public class Quote {
         this.paymentReference = paymentReference;
     }
 
+    public void markIssued() {
+        status = QuoteStateMachine.next(status, QuoteAction.ISSUE);
+    }
+
     public UUID getId() {
         return id;
     }
