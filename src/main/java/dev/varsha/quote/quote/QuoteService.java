@@ -36,4 +36,11 @@ public class QuoteService {
     public Quote get(UUID quoteId) {
         return quotes.findById(quoteId).orElseThrow(() -> new QuoteNotFoundException(quoteId));
     }
+
+    @Transactional
+    public Quote accept(UUID quoteId) {
+        Quote quote = get(quoteId);
+        quote.accept(clock.instant());
+        return quote;
+    }
 }

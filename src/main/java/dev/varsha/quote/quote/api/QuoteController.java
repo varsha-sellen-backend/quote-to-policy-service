@@ -39,4 +39,9 @@ public class QuoteController {
     public QuoteResponse get(@PathVariable UUID quoteId) {
         return QuoteResponse.from(quoteService.get(quoteId));
     }
+
+    @PostMapping("/{quoteId}/accept")
+    public QuoteResponse accept(@PathVariable UUID quoteId) {
+        return QuoteResponse.from(quoteService.accept(quoteId));
+    }
 }

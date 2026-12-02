@@ -64,6 +64,13 @@ public class Quote {
         return quote;
     }
 
+    public void accept(Instant now) {
+        if (now.isAfter(expiresAt)) {
+            throw new QuoteExpiredException(id, expiresAt);
+        }
+        status = QuoteStatus.ACCEPTED;
+    }
+
     public UUID getId() {
         return id;
     }
