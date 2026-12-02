@@ -47,6 +47,9 @@ public class Quote {
     @Column(name = "expires_at", nullable = false)
     private Instant expiresAt;
 
+    @Column(name = "payment_reference")
+    private String paymentReference;
+
     protected Quote() {
     }
 
@@ -70,6 +73,16 @@ public class Quote {
             throw new QuoteExpiredException(id, expiresAt);
         }
         status = next;
+    }
+
+    /** Fails fast, before any money moves, when the quote cannot be paid. */
+    public void ensureCanBePaid() {
+        QuoteStateMachine.next(status, QuoteAction.PAY);
+    }
+
+    public void markPaid(String paymentReference) {
+        status = QuoteStateMachine.next(status, QuoteAction.PAY);
+        this.paymentReference = paymentReference;
     }
 
     public UUID getId() {
@@ -106,5 +119,9 @@ public class Quote {
 
     public Instant getExpiresAt() {
         return expiresAt;
+    }
+
+    public String getPaymentReference() {
+        return paymentReference;
     }
 }

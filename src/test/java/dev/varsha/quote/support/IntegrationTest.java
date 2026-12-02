@@ -82,6 +82,22 @@ public abstract class IntegrationTest {
         return JsonPath.read(body, "$.id");
     }
 
+    /** Creates a quote and accepts it. */
+    protected String createAcceptedQuote() throws Exception {
+        String quoteId = createQuote();
+        mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/quotes/{id}/accept", quoteId));
+        return quoteId;
+    }
+
+    /** Creates a quote, accepts it and pays with an approved token. */
+    protected String createPaidQuote() throws Exception {
+        String quoteId = createAcceptedQuote();
+        mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/quotes/{id}/payments", quoteId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"paymentToken\": \"tok_visa_ok\"}"));
+        return quoteId;
+    }
+
     private static String envOrDefault(String name, String fallback) {
         String value = System.getenv(name);
         return value == null || value.isBlank() ? fallback : value;

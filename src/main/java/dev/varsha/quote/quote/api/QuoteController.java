@@ -44,4 +44,9 @@ public class QuoteController {
     public QuoteResponse accept(@PathVariable UUID quoteId) {
         return QuoteResponse.from(quoteService.accept(quoteId));
     }
+
+    @PostMapping("/{quoteId}/payments")
+    public QuoteResponse pay(@PathVariable UUID quoteId, @Valid @RequestBody PayQuoteRequest request) {
+        return QuoteResponse.from(quoteService.pay(quoteId, request.paymentToken()));
+    }
 }

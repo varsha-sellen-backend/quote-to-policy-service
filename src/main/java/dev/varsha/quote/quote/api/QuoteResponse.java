@@ -15,7 +15,8 @@ public record QuoteResponse(
         Instant expiresAt,
         DriverDto driver,
         VehicleDto vehicle,
-        int claimsLast5Years) {
+        int claimsLast5Years,
+        String paymentReference) {
 
     public static QuoteResponse from(Quote quote) {
         return new QuoteResponse(
@@ -27,6 +28,7 @@ public record QuoteResponse(
                 quote.getExpiresAt(),
                 DriverDto.from(quote.getDriver()),
                 VehicleDto.from(quote.getVehicle()),
-                quote.getClaimsLast5Years());
+                quote.getClaimsLast5Years(),
+                quote.getPaymentReference());
     }
 }
