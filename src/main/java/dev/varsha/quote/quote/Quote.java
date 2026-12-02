@@ -65,10 +65,11 @@ public class Quote {
     }
 
     public void accept(Instant now) {
+        QuoteStatus next = QuoteStateMachine.next(status, QuoteAction.ACCEPT);
         if (now.isAfter(expiresAt)) {
             throw new QuoteExpiredException(id, expiresAt);
         }
-        status = QuoteStatus.ACCEPTED;
+        status = next;
     }
 
     public UUID getId() {
