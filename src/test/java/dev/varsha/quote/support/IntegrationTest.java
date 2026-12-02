@@ -1,6 +1,6 @@
 package dev.varsha.quote.support;
 
-import java.time.Clock;
+import com.jayway.jsonpath.JsonPath;
 import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,10 +11,12 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.testcontainers.containers.PostgreSQLContainer;
 
 /**
@@ -69,6 +71,15 @@ public abstract class IntegrationTest {
         if (!tables.isEmpty()) {
             jdbcTemplate.execute("truncate table " + String.join(", ", tables) + " cascade");
         }
+    }
+
+    /** Creates a valid quote through the API and returns its id. */
+    protected String createQuote() throws Exception {
+        String body = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/quotes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(QuoteRequests.validQuote()))
+                .andReturn().getResponse().getContentAsString();
+        return JsonPath.read(body, "$.id");
     }
 
     private static String envOrDefault(String name, String fallback) {

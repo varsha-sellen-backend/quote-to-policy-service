@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,5 +30,10 @@ public class QuoteService {
                 vehicle.getValue(), driver.getBirthDate(), claimsLast5Years, LocalDate.now(clock));
         BigDecimal premium = premiumCalculator.calculate(pricing);
         return quotes.save(Quote.create(driver, vehicle, claimsLast5Years, premium, now));
+    }
+
+    @Transactional(readOnly = true)
+    public Quote get(UUID quoteId) {
+        return quotes.findById(quoteId).orElseThrow(() -> new QuoteNotFoundException(quoteId));
     }
 }
